@@ -12,3 +12,4 @@ public/uploads/
 
 # Local Supabase and application secrets
 .env
+.env.prod
