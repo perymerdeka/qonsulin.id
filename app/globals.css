@@ -351,8 +351,10 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); color: var(--color
 .field label { font-size: .72rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 900; color: var(--color-ink); }
 .field input, .field textarea, .field select { width: 100%; border: 1px solid #d1d5db; border-radius: var(--radius-md); padding: .78rem .9rem; background: #fff; color: #262626; color-scheme: light; }
 .field input::placeholder, .field textarea::placeholder { color: #6b7280; opacity: 1; }
+.field select option { background: #fff; color: #262626; }
 .login-panel .field label { color: oklch(80% 0.02 260); }
 .login-panel .field input, .login-panel .field textarea, .login-panel .field select { border-color: oklch(43% 0.035 265); background: var(--color-slate-800); color: white; color-scheme: dark; }
+.login-panel .field select option { background: var(--color-slate-800); color: white; }
 .live { margin-top: var(--space-5); display: flex; justify-content: center; align-items: center; gap: .45rem; border-radius: var(--radius-md); padding: .55rem; font-size: .75rem; color: oklch(76% 0.16 155); background: oklch(25% 0.06 155 / .45); border: 1px solid oklch(42% 0.09 155 / .55); }
 .admin-shell { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100vh; }
 .sidebar { background: white; border-right: 1px solid oklch(90% 0.01 260); display: flex; flex-direction: column; min-height: 0; position: sticky; top: 0; height: 100dvh; overflow: hidden; }
@@ -440,18 +442,35 @@ td { padding: 1rem; border-top: 1px solid oklch(92% 0.01 260); font-size: var(--
 .form-layout .field input, .form-layout .field textarea, .form-layout .field select { background: oklch(98% 0.006 260); border-color: oklch(91% 0.01 260); color: oklch(26% 0.035 260); }
 .form-layout textarea { min-height: 110px; resize: vertical; }
 
-/* FIX: Prevent global textarea styles from breaking react-md-editor */
+/* Keep all non-auth admin controls readable on their light surfaces. */
+.admin input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.admin textarea,
+.admin select {
+  background: #fff;
+  color: #262626;
+  color-scheme: light;
+  caret-color: var(--color-brand-strong);
+}
+.admin input::placeholder,
+.admin textarea::placeholder { color: #6b7280; opacity: 1; }
+.admin select option { background: #fff; color: #262626; }
+.admin .login-panel input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.admin .login-panel textarea,
+.admin .login-panel select { background: var(--color-slate-800); color: white; color-scheme: dark; }
+.admin .login-panel select option { background: var(--color-slate-800); color: white; }
+
+/* Rich-text editors manage their own layout; never hide their typed text. */
 .field .w-md-editor textarea {
-  color: transparent !important;
-  -webkit-text-fill-color: transparent !important;
-  background: transparent !important;
-  border: none !important;
+  color: #24292f !important;
+  -webkit-text-fill-color: #24292f !important;
+  background: #fff !important;
+  border: 1px solid #d1d5db !important;
   min-height: 100% !important;
   resize: none !important;
 }
-.w-md-editor {
-  color: #24292f !important;
-}
+.w-md-editor, .cms-prose { color: #24292f !important; }
+.cms-prose { min-height: 160px; padding: .9rem 1rem; background: #fff; caret-color: var(--color-brand-strong); }
+.cms-prose :is(p, li, blockquote, h1, h2, h3, h4, h5, h6) { color: inherit; }
 .form-layout .wide { grid-column: 1 / -1; }
 .form-actions { display: flex; justify-content: flex-end; gap: .75rem; margin-top: var(--space-6); }
 .admin-alert { margin-bottom: var(--space-5); border: 1px solid oklch(86% 0.07 64); border-radius: var(--radius-md); padding: .8rem 1rem; background: var(--color-brand-soft); color: var(--color-brand-strong); font-size: var(--text-sm); font-weight: 700; }
@@ -1413,7 +1432,8 @@ td { padding: 1rem; border-top: 1px solid oklch(92% 0.01 260); font-size: var(--
 .operation-list article:first-child { border-top: 0; padding-top: 0; }
 .operation-list strong { font-size: .9rem; text-transform: capitalize; }
 .operation-list span, .operation-list small { color: var(--color-muted); font-size: .8rem; }
-.operation-list select { width: min(100%, 190px); margin-top: .3rem; }
+.operation-list select { width: min(100%, 190px); margin-top: .3rem; border: 1px solid #d1d5db; border-radius: .4rem; padding: .55rem .7rem; background: #fff; color: #262626; color-scheme: light; }
+.operation-list select option { background: #fff; color: #262626; }
 @media (max-width: 760px) { .admin-operations-grid { grid-template-columns: 1fr; } .admin-audit-card { grid-column: auto; } }
 /* Sprint 4: Admin distribution to counselor & mentor */
 .support-dispatch-card { display: grid; gap: .5rem; padding: 1rem 0; border-top: 1px solid #ececf0; }
@@ -1601,7 +1621,12 @@ td { padding: 1rem; border-top: 1px solid oklch(92% 0.01 260); font-size: var(--
   line-height: 1.6;
   resize: vertical;
   outline: none;
+  background: #fff;
+  color: #262626;
+  color-scheme: light;
+  caret-color: var(--color-brand-strong);
 }
+.member-sheet-reply-box textarea::placeholder { color: #6b7280; opacity: 1; }
 .member-sheet-reply-box textarea:focus {
   border-color: var(--color-brand);
 }

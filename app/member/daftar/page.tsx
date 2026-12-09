@@ -55,7 +55,14 @@ export default function RegisterPage() {
       });
 
       if (error) {
-        setErrorMsg(error.message);
+        if (error.code === "email_address_invalid" || /email address .+ is invalid/i.test(error.message)) {
+          const [localPart, domain] = email.trim().toLowerCase().split("@");
+          setErrorMsg(domain === "gmail.com" && localPart.length < 6
+            ? "Alamat Gmail membutuhkan minimal 6 karakter sebelum @gmail.com. Gunakan alamat email aktif milikmu."
+            : "Alamat email ditolak oleh sistem akun. Periksa penulisannya dan gunakan email aktif milikmu.");
+        } else {
+          setErrorMsg(error.message);
+        }
         return;
       }
 
